@@ -1,6 +1,12 @@
-# 🦆 Report Duck 2.1.2
+# 🦆 Report Duck 2.1.3
 
-報告鴨 2.1.2 — 7 個房間 × 3 個文字框即時協作報告工具。
+報告鴨 2.1.3 — 7 個房間 × 3 個文字框即時協作報告工具。
+
+## 2.1.3 改動
+
+1. **新用戶 access code：63557**（密碼不變：psu1cwdiv）
+2. **Overlapping 標題旁加備注** — (Nil result is also required to input)
+3. **Others 備注更新** — (Any MI or Misunderstanding Case, Snap Check, ASGP, MTR Patrol, C/P, etc)
 
 ## 2.1.2 改動
 
@@ -20,7 +26,7 @@
 
 ## 功能
 
-1. **7 個共享房間**，每間房最多 3 個文字框：**EOS／Overlapping／Others**（各自獨立實時同步；EOS 較大、Overlapping／Others 較細；Others 標籤旁邊有提示：(Snap Check, ASGP, MTR Patrol, C/P, etc)）
+1. **7 個共享房間**，每間房最多 3 個文字框：**EOS／Overlapping／Others**（各自獨立實時同步；EOS 較大、Overlapping／Others 較細；Overlapping 標籤有提示：(Nil result is also required to input)；Others 標籤有提示：(Any MI or Misunderstanding Case, Snap Check, ASGP, MTR Patrol, C/P, etc)）
 2. **房間名稱可以人手改** — 撳編輯區右上「✏️ Rename」，改名即時同步畀所有人
 3. **Refresh (A-B)** — 清空所有房間，並改名為：MP CW、SUP CW、MP SKW、SUP SKW、SUP SO、Other 1、Other 2（顯示 3 個文字框）
 4. **Refresh (C)** — 同 A-B 名單，但只顯示 EOS + Others 兩個文字框
@@ -76,3 +82,4 @@ NODE_ENV=production PORT=3002 node server.js
 - **Report Duck 2.1**：git tag `duck-2.1`
 - **Report Duck 2.1.1**：git tag `duck-2.1.1`
 - **Report Duck 2.1.2**：git tag `duck-2.1.2`
+- **Report Duck 2.1.3**：git tag `duck-2.1.3`

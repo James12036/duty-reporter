@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Admin view — live, read-only overview of ALL rooms' content (2.1.2).
+ * Admin view — live, read-only overview of ALL rooms' content (2.1.3).
  * Full-screen overlay; updates in real time as officers type.
  * - Text boxes with content are shown; empty boxes are hidden.
  * - Rooms with no content at all are still listed, marked "No content yet".
@@ -108,7 +108,7 @@ export default function AdminView({ roomIds, roomNames, onClose }: AdminViewProp
     if (await copyToClipboard(text)) flashCopied("eos");
   };
 
-  // Download all rooms' content as .txt (moved here from the main page in 2.1.2)
+  // Download all rooms' content as .txt (moved here from the main page in 2.1.3)
   const handleDownload = async () => {
     if (downloading) return;
     setDownloading(true);

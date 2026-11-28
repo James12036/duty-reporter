@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Report Duck 2.1.2 — Main Page
+ * Report Duck 2.1.3 — Main Page
  *
  * - 7 shared rooms ("room-1" … "room-7"), each its own Yjs room; the room
  *   editor shows text fields (EOS / Overlapping / Others).
@@ -10,7 +10,7 @@
  *   Refresh (C): clear all rooms, rename (same set), show EOS + Others only.
  *   Refresh (D): clear all rooms, rename (D set), show EOS + Others only.
  * - Admin opens a live, read-only overview of all rooms at once.
- * - 2.1.2: Download lives inside the Admin page; the four main buttons are
+ * - 2.1.3: Download lives inside the Admin page; the four main buttons are
  *   equal-width (grid) and always sit on one line on a phone.
  * - Warm ivory palette: #F7F3EA canvas, #FFFDF8 cards.
  */
@@ -191,7 +191,7 @@ function DutyApp() {
   const activeName = roomNames[activeIndex] || ROOMS[activeIndex].defaultName;
   const activeSession = session && session.roomId === activeRoom ? session : null;
 
-  // Which boxes to show this shift (2.1.2: C and D modes hide Overlapping)
+  // Which boxes to show this shift (2.1.3: C and D modes hide Overlapping)
   const visibleFields = ROOM_FIELDS.filter((f) => MODE_FIELD_IDS[refreshMode].includes(f.id));
 
   if (!mounted) {
@@ -213,7 +213,7 @@ function DutyApp() {
           <DuckLogo size={48} className="shrink-0" />
           <div className="min-w-0">
             <h1 className="text-xl font-extrabold tracking-tight text-brand-800">
-              Report Duck <span className="text-[0.8em]">2.1.2</span>
+              Report Duck <span className="text-[0.8em]">2.1.3</span>
             </h1>
             <div className="flex items-center gap-2 mt-1">
               <span className="inline-block w-6 h-0.5 bg-gold rounded-full" />
@@ -232,7 +232,7 @@ function DutyApp() {
           </div>
         </div>
 
-        {/* Action buttons — A-B → C → D → Admin (2.1.2: four equal-width buttons,
+        {/* Action buttons — A-B → C → D → Admin (2.1.3: four equal-width buttons,
             always one line on a phone; Download now lives in the Admin page) */}
         <div className="grid grid-cols-4 gap-0.5 mt-3 max-w-[362px]">
           <button
@@ -301,7 +301,7 @@ function DutyApp() {
 
       {/* Footer */}
       <footer className="mt-auto px-4 py-3 text-center text-[11px] text-[#A79D8D]">
-        Report Duck 2.1.2 · Changes sync in real-time across all devices
+        Report Duck 2.1.3 · Changes sync in real-time across all devices
       </footer>
 
       {/* Admin — live overview of all rooms */}

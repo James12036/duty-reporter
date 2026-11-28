@@ -1,5 +1,5 @@
 /**
- * Report Duck 2.1.2 — rooms, fields & shift presets.
+ * Report Duck 2.1.3 — rooms, fields & shift presets.
  *
  * 7 rooms, each backed by its own Yjs room ("room-1" … "room-7").
  * Every room holds THREE text fields: EOS, Overlapping, Others.
@@ -30,18 +30,18 @@ export const ROOM_IDS = ROOMS.map((r) => r.id);
 export const DEFAULT_ROOM_NAMES = ROOMS.map((r) => r.defaultName);
 
 /**
- * The three text fields inside every room (2.1.2).
+ * The three text fields inside every room (2.1.3).
  * Sizes: EOS 37.5vh (30vh +25%); Overlapping / Others 20.8vh (16vh +30%).
  * hint = small grey helper text shown next to the field label.
  */
 export const ROOM_FIELDS = [
   { id: "eos", label: "EOS", textareaClass: "h-[37.5vh] min-h-[200px]", hint: "" },
-  { id: "overlapping", label: "Overlapping", textareaClass: "h-[20.8vh] min-h-[110px]", hint: "" },
+  { id: "overlapping", label: "Overlapping", textareaClass: "h-[20.8vh] min-h-[110px]", hint: "(Nil result is also required to input)" },
   {
     id: "others",
     label: "Others",
     textareaClass: "h-[20.8vh] min-h-[110px]",
-    hint: "(Snap Check, ASGP, MTR Patrol, C/P, etc)",
+    hint: "(Any MI or Misunderstanding Case, Snap Check, ASGP, MTR Patrol, C/P, etc)",
   },
 ] as const;
 
@@ -49,7 +49,7 @@ export type RoomField = (typeof ROOM_FIELDS)[number];
 export type RoomFieldId = RoomField["id"];
 
 /**
- * Which text boxes each shift shows (2.1.2):
+ * Which text boxes each shift shows (2.1.3):
  *  - Refresh (A-B): all three fields.
  *  - Refresh (C): EOS + Others only (Overlapping hidden).
  *  - Refresh (D): EOS + Others only (Overlapping hidden).

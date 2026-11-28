@@ -1,5 +1,5 @@
 /**
- * Report Duck 2.1.2 — server-only access-code gate.
+ * Report Duck 2.1.3 — server-only access-code gate.
  * PINs never ship in the Next.js client bundle.
  */
 
@@ -51,6 +51,7 @@ const PINS = new Set([
   "8636",
   "61195",
   "63413",
+  "63557",
 ]);
 
 const PASSWORD = process.env.AUTH_PASSWORD || "psu1cwdiv";
