@@ -3,7 +3,7 @@
 /**
  * EditorField — the room's Yjs-synced textareas.
  *
- * Which boxes are shown depends on the shift mode (2.1.3):
+ * Which boxes are shown depends on the shift mode (2.1.4):
  *  - Refresh (A-B): EOS / Overlapping / Others (all three).
  *  - Refresh (C) / Refresh (D): EOS / Others (Overlapping hidden).
  *
@@ -15,7 +15,7 @@
  *  - Per-field sizes (and optional label hints) come from ROOM_FIELDS.
  *  - Status row has a fixed height and the remote-typing hint fades in/out via
  *    opacity — no layout shifts while someone else is typing.
- *  - Warm ivory palette (2.1.3): #FAF6EE fields on #FFFDF8 cards.
+ *  - Warm ivory palette (2.1.4): #FAF6EE fields on #FFFDF8 cards.
  */
 
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -83,26 +83,27 @@ export default function EditorField({ roomName, session, connected, fields }: Ed
   return (
     <div className="flex flex-col">
       {/* Status row — fixed height, never reflows the textareas */}
-      <div className="flex items-center gap-3 px-4 h-9 text-xs whitespace-nowrap overflow-hidden">
-        <div className="flex items-center gap-1.5 shrink-0">
+      <div className="flex items-center gap-2 px-4 h-10 text-xs whitespace-nowrap overflow-hidden">
+        <span
+          className={`inline-flex items-center gap-1.5 rounded-full pl-1.5 pr-2.5 py-1 text-[11px] font-semibold shrink-0 ${
+            connected ? "bg-[#E8F0DA] text-[#4F6B2C]" : "bg-[#EFE9DD] text-[#8A8174]"
+          }`}
+        >
           <span
-            className={`inline-block w-2 h-2 rounded-full ${
-              connected ? "bg-green-500 animate-pulse" : "bg-[#D9D0C0]"
+            className={`inline-block w-1.5 h-1.5 rounded-full ${
+              connected ? "bg-[#6C9A3E] animate-pulse" : "bg-[#CDBFA9]"
             }`}
           />
-          <span className={connected ? "text-[#91887C]" : "text-[#B1A795]"}>
-            {connected ? "Live" : "Connecting…"}
-          </span>
-        </div>
+          {connected ? "Live" : "Connecting…"}
+        </span>
 
         {remoteUsers.length > 0 && (
-          <div className="flex items-center gap-1 text-[#91887C] min-w-0">
-            <span className="shrink-0">•</span>
+          <div className="flex items-center gap-1.5 text-[#91887C] min-w-0">
             <div className="flex -space-x-1 shrink-0">
               {remoteUsers.slice(0, 3).map((u) => (
                 <span
                   key={u.clientId}
-                  className="inline-flex items-center justify-center w-5 h-5 rounded-full text-[10px] font-bold text-white ring-1 ring-white"
+                  className="inline-flex items-center justify-center w-5 h-5 rounded-full text-[10px] font-bold text-white ring-1 ring-[#FFFDF8]"
                   style={{ backgroundColor: u.color }}
                   title={u.name}
                 >
@@ -118,11 +119,11 @@ export default function EditorField({ roomName, session, connected, fields }: Ed
 
         {/* Fades in/out via opacity — occupies the same space, so no jump */}
         <span
-          className={`ml-auto shrink-0 flex items-center gap-1.5 text-amber-600 transition-opacity duration-300 ${
+          className={`ml-auto shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#FCEFD9] text-[#A8620B] px-2 py-0.5 text-[11px] font-medium transition-opacity duration-300 ${
             remoteActivity ? "opacity-100" : "opacity-0"
           }`}
         >
-          <span className="inline-block w-1.5 h-1.5 rounded-full bg-amber-500" />
+          <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#D98A1F]" />
           Someone is updating…
         </span>
       </div>
@@ -135,6 +136,7 @@ export default function EditorField({ roomName, session, connected, fields }: Ed
             roomName={roomName}
             label={field.label}
             hint={field.hint}
+            accent={field.accent}
             textareaClass={field.textareaClass}
             ytext={session ? session.fieldText(field.id) : null}
             connected={connected}
@@ -152,6 +154,8 @@ interface FieldEditorProps {
   roomName: string;
   label: string;
   hint: string;
+  /** Small accent colour bar shown before the label */
+  accent: string;
   textareaClass: string;
   ytext: Y.Text | null;
   connected: boolean;
@@ -162,6 +166,7 @@ function FieldEditor({
   roomName,
   label,
   hint,
+  accent,
   textareaClass,
   ytext,
   connected,
@@ -191,7 +196,8 @@ function FieldEditor({
   return (
     <div className="flex flex-col">
       <div className="flex items-baseline gap-2 mb-1.5 min-w-0">
-        <span className="text-sm font-semibold text-brand-800 shrink-0">{label}</span>
+        <span className={`self-center inline-block w-[3px] h-3.5 rounded-full ${accent}`} />
+        <span className="text-sm font-bold text-brand-800 shrink-0">{label}</span>
         {hint && <span className="text-sm text-[#B1A795] leading-snug">{hint}</span>}
       </div>
       <textarea
@@ -200,10 +206,11 @@ function FieldEditor({
         aria-label={`${label} — ${roomName}`}
         className={`
           w-full ${textareaClass} p-3.5 text-base leading-relaxed
-          bg-[#FAF6EE] border border-[#EAE2D2] rounded-xl
-          focus:outline-none focus:ring-2 focus:ring-brand-500/60 focus:border-brand-300 focus:bg-[#FFFDF8]
+          bg-[#FBF7EE] border border-[#E9DFCC] rounded-2xl
+          shadow-[inset_0_1px_2px_rgba(110,90,50,0.05)]
+          focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-300 focus:bg-[#FFFDFA]
           resize-none transition-colors duration-200
-          placeholder:text-[#A9A092]
+          placeholder:text-[#B3A999]
           ${!connected ? "opacity-60" : ""}
         `}
       />

@@ -1,6 +1,12 @@
-# 🦆 Report Duck 2.1.3
+# 🦆 Report Duck 2.1.4
 
-報告鴨 2.1.3 — 7 個房間 × 3 個文字框即時協作報告工具。
+報告鴨 2.1.4 — 7 個房間 × 3 個文字框即時協作報告工具。
+
+## 2.1.4 改動
+
+1. **介面美化** — Fraunces 襯線字（主標題／房名／Admin 標題）、鴨仔徽章、版本號膠囊、暖色系低飽和房籤＋顏色圓點、圓角膠囊狀態列（Live／Someone is updating）、欄位色條、柔圓角文字框、登入頁重新設計、頂部暖光背景、按鈕微陰影
+2. **Admin 房名唔再顯示序號** — 直接顯示房間名稱
+3. **版本號升 2.1.4**
 
 ## 2.1.3 改動
 
@@ -83,3 +89,4 @@ NODE_ENV=production PORT=3002 node server.js
 - **Report Duck 2.1.1**：git tag `duck-2.1.1`
 - **Report Duck 2.1.2**：git tag `duck-2.1.2`
 - **Report Duck 2.1.3**：git tag `duck-2.1.3`
+- **Report Duck 2.1.4**：git tag `duck-2.1.4`

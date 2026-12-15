@@ -11,11 +11,19 @@ html {
 body {
   @apply text-gray-900 antialiased;
   background-color: #F7F3EA; /* warm ivory paper (2.1.1) */
+  /* soft sunlight from the top of the page — gives the ivory some depth */
+  background-image: radial-gradient(1100px 520px at 50% -180px, #FFFCF3 0%, rgba(255, 252, 243, 0) 70%);
+  background-repeat: no-repeat;
   /* Safe area insets for notched phones */
   padding-top: env(safe-area-inset-top);
   padding-bottom: env(safe-area-inset-bottom);
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);
+}
+
+::selection {
+  background: #E7DCBF;
+  color: #1E3050;
 }
 
 /* ── Micro-animations ─────────────────────────────────────────── */

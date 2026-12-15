@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Report Duck 2.1.3 — Main Page
+ * Report Duck 2.1.4 — Main Page
  *
  * - 7 shared rooms ("room-1" … "room-7"), each its own Yjs room; the room
  *   editor shows text fields (EOS / Overlapping / Others).
@@ -10,7 +10,7 @@
  *   Refresh (C): clear all rooms, rename (same set), show EOS + Others only.
  *   Refresh (D): clear all rooms, rename (D set), show EOS + Others only.
  * - Admin opens a live, read-only overview of all rooms at once.
- * - 2.1.3: Download lives inside the Admin page; the four main buttons are
+ * - 2.1.4: Download lives inside the Admin page; the four main buttons are
  *   equal-width (grid) and always sit on one line on a phone.
  * - Warm ivory palette: #F7F3EA canvas, #FFFDF8 cards.
  */
@@ -191,7 +191,7 @@ function DutyApp() {
   const activeName = roomNames[activeIndex] || ROOMS[activeIndex].defaultName;
   const activeSession = session && session.roomId === activeRoom ? session : null;
 
-  // Which boxes to show this shift (2.1.3: C and D modes hide Overlapping)
+  // Which boxes to show this shift (2.1.4: C and D modes hide Overlapping)
   const visibleFields = ROOM_FIELDS.filter((f) => MODE_FIELD_IDS[refreshMode].includes(f.id));
 
   if (!mounted) {
@@ -203,20 +203,27 @@ function DutyApp() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen max-w-2xl mx-auto w-full bg-[#F7F3EA]">
-      {/* Navy top band */}
-      <div className="h-1 bg-gradient-to-r from-brand-800 via-brand-700 to-brand-500" />
+    <div className="flex flex-col min-h-screen max-w-2xl mx-auto w-full">
+      {/* Navy top band with a warm gold tip */}
+      <div className="h-[3px] bg-gradient-to-r from-brand-800 via-brand-600 to-[#C7A254]" />
 
       {/* Header */}
       <header className="px-4 pt-4 pb-3">
         <div className="flex items-center gap-3">
-          <DuckLogo size={48} className="shrink-0" />
+          <div className="shrink-0 w-[54px] h-[54px] rounded-2xl bg-[#FFFDF8] border border-[#EFE5D0] shadow-[0_6px_14px_-8px_rgba(120,95,50,0.45)] flex items-center justify-center">
+            <DuckLogo size={44} />
+          </div>
           <div className="min-w-0">
-            <h1 className="text-xl font-extrabold tracking-tight text-brand-800">
-              Report Duck <span className="text-[0.8em]">2.1.3</span>
-            </h1>
-            <div className="flex items-center gap-2 mt-1">
-              <span className="inline-block w-6 h-0.5 bg-gold rounded-full" />
+            <div className="flex items-center gap-2">
+              <h1 className="font-display text-[26px] leading-none font-bold tracking-tight text-brand-800">
+                Report Duck
+              </h1>
+              <span className="rounded-full bg-[#EFE7D4] border border-[#E2D7BE] px-1.5 py-[3px] text-[10px] font-semibold leading-none tracking-wide text-[#8A7A5C]">
+                2.1.4
+              </span>
+            </div>
+            <div className="flex items-center gap-2 mt-1.5">
+              <span className="inline-block w-5 h-[2px] bg-gold rounded-full" />
               <p className="text-xs text-[#91887C]">
                 {lastRefreshAt
                   ? `Last refresh: ${new Date(lastRefreshAt).toLocaleString("en-GB", {
@@ -232,13 +239,13 @@ function DutyApp() {
           </div>
         </div>
 
-        {/* Action buttons — A-B → C → D → Admin (2.1.3: four equal-width buttons,
+        {/* Action buttons — A-B → C → D → Admin (2.1.4: four equal-width buttons,
             always one line on a phone; Download now lives in the Admin page) */}
         <div className="grid grid-cols-4 gap-0.5 mt-3 max-w-[362px]">
           <button
             onClick={handleRefreshAB}
             disabled={busyRefresh}
-            className="flex items-center justify-center py-1.5 rounded-md text-[11px] font-semibold whitespace-nowrap
+            className="flex items-center justify-center py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap shadow-[0_1px_0_rgba(90,70,40,0.10)]
                        bg-[#E3EBCB] text-[#4A5D28] border border-[#C4D3A0]
                        hover:bg-[#D8E2BB] active:scale-[0.97] transition-all
                        disabled:opacity-50 disabled:active:scale-100
@@ -249,7 +256,7 @@ function DutyApp() {
           <button
             onClick={handleRefreshC}
             disabled={busyRefresh}
-            className="flex items-center justify-center py-1.5 rounded-md text-[11px] font-semibold whitespace-nowrap
+            className="flex items-center justify-center py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap shadow-[0_1px_0_rgba(90,70,40,0.10)]
                        bg-[#E9E0EF] text-[#5B4370] border border-[#D1C1DC]
                        hover:bg-[#DFD3E8] active:scale-[0.97] transition-all
                        disabled:opacity-50 disabled:active:scale-100
@@ -260,7 +267,7 @@ function DutyApp() {
           <button
             onClick={handleRefreshD}
             disabled={busyRefresh}
-            className="flex items-center justify-center py-1.5 rounded-md text-[11px] font-semibold whitespace-nowrap
+            className="flex items-center justify-center py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap shadow-[0_1px_0_rgba(90,70,40,0.10)]
                        bg-[#FFE2C7] text-[#A8430F] border border-[#F2AE7C]
                        hover:bg-[#FFD6B0] active:scale-[0.97] transition-all
                        disabled:opacity-50 disabled:active:scale-100
@@ -270,7 +277,7 @@ function DutyApp() {
           </button>
           <button
             onClick={() => setShowAdmin(true)}
-            className="flex items-center justify-center py-1.5 rounded-md text-[11px] font-semibold whitespace-nowrap
+            className="flex items-center justify-center py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap shadow-[0_1px_0_rgba(90,70,40,0.10)]
                        bg-[#EAE3D6] text-[#574B3C] border border-[#CDBFA9]
                        hover:bg-[#DFD6C4] active:scale-[0.97] transition-all
                        focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFAE]"
@@ -287,9 +294,9 @@ function DutyApp() {
       <main className="flex-1 px-3 py-3">
         <div
           key={activeRoom}
-          className="h-full bg-[#FFFDF8] rounded-2xl shadow-[0_1px_3px_rgba(15,28,44,0.08)] border border-[#EAE2D2] animate-fade-slide overflow-hidden"
+          className="h-full bg-[#FFFDF8] rounded-[24px] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_14px_34px_-22px_rgba(90,70,40,0.45),0_2px_6px_-2px_rgba(90,70,40,0.08)] border border-[#EAE1D1] animate-fade-slide overflow-hidden"
         >
-          <RoomNameBar name={activeName} onRename={handleRename} />
+          <RoomNameBar name={activeName} onRename={handleRename} dot={ROOMS[activeIndex].dot} />
           <EditorField
             roomName={activeName}
             session={activeSession}
@@ -300,8 +307,8 @@ function DutyApp() {
       </main>
 
       {/* Footer */}
-      <footer className="mt-auto px-4 py-3 text-center text-[11px] text-[#A79D8D]">
-        Report Duck 2.1.3 · Changes sync in real-time across all devices
+      <footer className="mt-auto px-4 py-3 text-center text-[11px] tracking-wide text-[#A79D8D]">
+        Report Duck 2.1.4 · Changes sync in real-time across all devices
       </footer>
 
       {/* Admin — live overview of all rooms */}

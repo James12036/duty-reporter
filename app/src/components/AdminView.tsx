@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Admin view — live, read-only overview of ALL rooms' content (2.1.3).
+ * Admin view — live, read-only overview of ALL rooms' content (2.1.4).
  * Full-screen overlay; updates in real time as officers type.
  * - Text boxes with content are shown; empty boxes are hidden.
  * - Rooms with no content at all are still listed, marked "No content yet".
@@ -108,7 +108,7 @@ export default function AdminView({ roomIds, roomNames, onClose }: AdminViewProp
     if (await copyToClipboard(text)) flashCopied("eos");
   };
 
-  // Download all rooms' content as .txt (moved here from the main page in 2.1.3)
+  // Download all rooms' content as .txt (moved here from the main page in 2.1.4)
   const handleDownload = async () => {
     if (downloading) return;
     setDownloading(true);
@@ -122,9 +122,9 @@ export default function AdminView({ roomIds, roomNames, onClose }: AdminViewProp
   };
 
   const headerBtn =
-    "inline-flex items-center justify-center h-[30px] w-[68px] rounded-md leading-tight font-medium " +
+    "inline-flex items-center justify-center h-[30px] w-[68px] rounded-lg leading-tight font-medium " +
     "transition-all active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFAE] " +
-    "whitespace-nowrap";
+    "whitespace-nowrap shadow-[0_1px_0_rgba(90,70,40,0.08)]";
   const beigeBtn = "bg-[#FAF6EC] text-[#7C7263] border border-[#E6DDCB] hover:bg-[#F3EDDF]";
   const copiedBtn = "bg-[#E3EBCB] text-[#4A5D28] border border-[#C4D3A0]";
 
@@ -133,7 +133,7 @@ export default function AdminView({ roomIds, roomNames, onClose }: AdminViewProp
       {/* Header — title + actions (actions wrap on narrow phones) */}
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-[#FFFDF8] border-b border-[#EAE2D2]">
         <div className="flex items-baseline gap-2 min-w-0">
-          <h2 className="text-lg font-extrabold tracking-tight text-brand-800">Admin</h2>
+          <h2 className="font-display text-xl font-bold tracking-tight text-brand-800">Admin</h2>
           <span className="hidden sm:inline text-[11px] text-[#91887C] truncate">
             All rooms · live
           </span>
@@ -174,19 +174,19 @@ export default function AdminView({ roomIds, roomNames, onClose }: AdminViewProp
           return (
             <section
               key={id}
-              className="bg-[#FFFDF8] rounded-2xl border border-[#EAE2D2] shadow-[0_1px_3px_rgba(15,28,44,0.08)] overflow-hidden"
+              className="bg-[#FFFDF8] rounded-[20px] border border-[#EAE1D1] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_10px_24px_-18px_rgba(90,70,40,0.35),0_2px_5px_-3px_rgba(90,70,40,0.06)] overflow-hidden"
             >
-              <header className="px-4 py-2 border-b border-[#EFE8DA] bg-[#FAF6EE]">
+              <header className="px-4 py-2.5 border-b border-[#EFE8DA] bg-[#FBF7EE]">
                 <h3 className="text-sm font-bold text-brand-800 truncate">{roomNames[i] ?? id}</h3>
               </header>
 
               {nonEmpty.length === 0 ? (
-                <div className="px-4 py-3 text-[13px] italic text-[#C6BCAA]">No content yet</div>
+                <div className="px-4 py-3.5 text-[13px] italic text-[#C2B7A3]">No content yet</div>
               ) : (
-                <div className="divide-y divide-[#EFE8DA]">
+                <div className="divide-y divide-[#F1EADA]">
                   {nonEmpty.map((field) => (
                     <div key={field.id} className="px-4 py-3">
-                      <span className="block mb-1 text-xs font-semibold text-brand-700">
+                      <span className="inline-block mb-1.5 rounded-md bg-[#F1EADB] px-1.5 py-0.5 text-[11px] font-semibold text-brand-700">
                         {field.label}
                       </span>
                       <pre className="text-[13px] leading-relaxed text-[#3B352B] whitespace-pre-wrap break-words font-sans">
