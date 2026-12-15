@@ -122,16 +122,16 @@ export default function AdminView({ roomIds, roomNames, onClose }: AdminViewProp
   };
 
   const headerBtn =
-    "inline-flex items-center justify-center h-[30px] w-[68px] rounded-lg leading-tight font-medium " +
+    "relative overflow-hidden pop-btn inline-flex items-center justify-center h-[30px] w-[68px] rounded-lg leading-tight font-medium " +
     "transition-all active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFAE] " +
     "whitespace-nowrap shadow-[0_1px_0_rgba(90,70,40,0.08)]";
   const beigeBtn = "bg-[#FAF6EC] text-[#7C7263] border border-[#E6DDCB] hover:bg-[#F3EDDF]";
   const copiedBtn = "bg-[#E3EBCB] text-[#4A5D28] border border-[#C4D3A0]";
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-[#F7F3EA]">
-      {/* Header — title + actions (actions wrap on narrow phones) */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-[#FFFDF8] border-b border-[#EAE2D2]">
+    <div className="fixed inset-0 z-50 flex flex-col bg-[#F7F3EA] admin-in overflow-hidden">
+      {/* Header — slides down; action buttons pop in one by one */}
+      <div className="admin-bar-in relative z-10 flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-[#FFFDF8] border-b border-[#EAE2D2]">
         <div className="flex items-baseline gap-2 min-w-0">
           <h2 className="font-display text-xl font-bold tracking-tight text-brand-800">Admin</h2>
           <span className="hidden sm:inline text-[11px] text-[#91887C] truncate">
@@ -142,27 +142,33 @@ export default function AdminView({ roomIds, roomNames, onClose }: AdminViewProp
           <button
             onClick={handleDownload}
             disabled={downloading}
+            style={{ animationDelay: "160ms" }}
             className={`${headerBtn} text-[10px] ${beigeBtn} ${downloading ? "opacity-50" : ""}`}
           >
             {downloading ? "📥 Saving…" : "📥 Download"}
           </button>
           <button
             onClick={handleCopyAll}
+            style={{ animationDelay: "205ms" }}
             className={`${headerBtn} text-[10px] ${copiedMode === "all" ? copiedBtn : beigeBtn}`}
           >
             {copiedMode === "all" ? "✓ Copied" : "📋 Copy All"}
           </button>
           <button
             onClick={handleCopyEosOverlapping}
+            style={{ animationDelay: "250ms" }}
             className={`${headerBtn} text-[9px] ${copiedMode === "eos" ? copiedBtn : beigeBtn}`}
           >
             {copiedMode === "eos" ? ("✓ Copied") : (<>Copy EOS &<br />Overlapping</>)}
           </button>
-          <button onClick={onClose} className={`${headerBtn} text-[10px] ${beigeBtn}`}>
+          <button onClick={onClose} style={{ animationDelay: "295ms" }} className={`${headerBtn} text-[10px] ${beigeBtn}`}>
             ✕ Close
           </button>
         </div>
       </div>
+
+      {/* Light beam that sweeps down once on open */}
+      <div className="scan-beam" aria-hidden="true" />
 
       {/* Live room cards — every room listed; empty boxes hidden, empty rooms marked */}
       <div className="flex-1 overflow-y-auto px-3 py-3 space-y-3">
@@ -174,7 +180,8 @@ export default function AdminView({ roomIds, roomNames, onClose }: AdminViewProp
           return (
             <section
               key={id}
-              className="bg-[#FFFDF8] rounded-[20px] border border-[#EAE1D1] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_10px_24px_-18px_rgba(90,70,40,0.35),0_2px_5px_-3px_rgba(90,70,40,0.06)] overflow-hidden"
+              style={{ animationDelay: `${120 + Math.min(i, 7) * 60}ms` }}
+              className="admin-card-in bg-[#FFFDF8] rounded-[20px] border border-[#EAE1D1] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_10px_24px_-18px_rgba(90,70,40,0.35),0_2px_5px_-3px_rgba(90,70,40,0.06)] overflow-hidden"
             >
               <header className="px-4 py-2.5 border-b border-[#EFE8DA] bg-[#FBF7EE]">
                 <h3 className="text-sm font-bold text-brand-800 truncate">{roomNames[i] ?? id}</h3>
@@ -202,7 +209,7 @@ export default function AdminView({ roomIds, roomNames, onClose }: AdminViewProp
       </div>
 
       {/* Footer hint */}
-      <div className="px-4 py-2 text-center text-[11px] text-[#A79D8D] border-t border-[#EAE2D2] bg-[#FFFDF8]/70">
+      <div className="rise-in px-4 py-2 text-center text-[11px] text-[#A79D8D] border-t border-[#EAE2D2] bg-[#FFFDF8]/70" style={{ animationDelay: "520ms" }}>
         Read-only · updates in real-time
       </div>
     </div>

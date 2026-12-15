@@ -83,7 +83,7 @@ export default function EditorField({ roomName, session, connected, fields }: Ed
   return (
     <div className="flex flex-col">
       {/* Status row — fixed height, never reflows the textareas */}
-      <div className="flex items-center gap-2 px-4 h-10 text-xs whitespace-nowrap overflow-hidden">
+      <div className="flex items-center gap-2 px-4 h-10 text-xs whitespace-nowrap overflow-hidden rise-in" style={{ animationDelay: "70ms" }}>
         <span
           className={`inline-flex items-center gap-1.5 rounded-full pl-1.5 pr-2.5 py-1 text-[11px] font-semibold shrink-0 ${
             connected ? "bg-[#E8F0DA] text-[#4F6B2C]" : "bg-[#EFE9DD] text-[#8A8174]"
@@ -130,18 +130,19 @@ export default function EditorField({ roomName, session, connected, fields }: Ed
 
       {/* Visible fields (EOS / Overlapping / Others — mode-dependent) */}
       <div className="px-4 pb-4 flex flex-col gap-4">
-        {fields.map((field) => (
-          <FieldEditor
-            key={field.id}
-            roomName={roomName}
-            label={field.label}
-            hint={field.hint}
-            accent={field.accent}
-            textareaClass={field.textareaClass}
-            ytext={session ? session.fieldText(field.id) : null}
-            connected={connected}
-            onRemoteActivity={markRemoteActivity}
-          />
+        {fields.map((field, i) => (
+          <div key={field.id} className="field-in" style={{ animationDelay: `${110 + i * 80}ms` }}>
+            <FieldEditor
+              roomName={roomName}
+              label={field.label}
+              hint={field.hint}
+              accent={field.accent}
+              textareaClass={field.textareaClass}
+              ytext={session ? session.fieldText(field.id) : null}
+              connected={connected}
+              onRemoteActivity={markRemoteActivity}
+            />
+          </div>
         ))}
       </div>
     </div>

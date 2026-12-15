@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import DuckLogo from "@/components/DuckLogo";
+import { installTapRipple } from "@/lib/tap-ripple";
 
 /**
  * Access-code gate. Session is a long-lived HttpOnly cookie —
@@ -13,6 +14,9 @@ export default function PinGate({ children }: { children: React.ReactNode }) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+
+  // Tap ripple on the login button too
+  useEffect(() => installTapRipple(), []);
 
   useEffect(() => {
     let cancelled = false;
@@ -135,6 +139,7 @@ export default function PinGate({ children }: { children: React.ReactNode }) {
               type="submit"
               disabled={busy || pin.length < 4 || password.length < 1}
               className="mt-5 w-full py-3.5 rounded-2xl text-sm font-semibold tracking-wide text-white
+                         relative overflow-hidden
                          bg-brand-700 hover:bg-brand-800 active:scale-[0.98] transition-all
                          shadow-[0_10px_20px_-12px_rgba(30,58,95,0.7)]
                          disabled:opacity-50 disabled:active:scale-100

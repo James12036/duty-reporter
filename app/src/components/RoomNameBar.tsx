@@ -44,7 +44,7 @@ export default function RoomNameBar({ name, onRename, dot }: RoomNameBarProps) {
   };
 
   return (
-    <div className="flex items-center justify-between gap-2 px-4 pt-3 pb-1.5 min-h-[44px]">
+    <div className="rise-in flex items-center justify-between gap-2 px-4 pt-3 pb-1.5 min-h-[44px]" style={{ animationDelay: "30ms" }}>
       {editing ? (
         <>
           <input
@@ -64,7 +64,7 @@ export default function RoomNameBar({ name, onRename, dot }: RoomNameBarProps) {
           />
           <button
             onClick={save}
-            className="shrink-0 px-2 py-1 rounded-md text-[11px] font-medium
+            className="shrink-0 px-2 py-1 rounded-md text-[11px] font-medium relative overflow-hidden
                        bg-emerald-50 text-emerald-800 border border-emerald-200
                        hover:bg-emerald-100 active:scale-[0.97] transition-all
                        focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
@@ -73,7 +73,7 @@ export default function RoomNameBar({ name, onRename, dot }: RoomNameBarProps) {
           </button>
           <button
             onClick={cancel}
-            className="shrink-0 px-2 py-1 rounded-md text-[11px] font-medium
+            className="shrink-0 px-2 py-1 rounded-md text-[11px] font-medium relative overflow-hidden
                        bg-[#FAF6EC] text-[#7C7263] border border-[#E6DDCB]
                        hover:bg-[#F3EDDF] active:scale-[0.97] transition-all
                        focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFAE]"
@@ -93,7 +93,7 @@ export default function RoomNameBar({ name, onRename, dot }: RoomNameBarProps) {
           </div>
           <button
             onClick={() => setEditing(true)}
-            className="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium
+            className="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium relative overflow-hidden
                        bg-[#F6F0E3] text-[#7C7263] border border-[#E7DDCA]
                        hover:bg-[#F0E8D8] active:scale-[0.97] transition-all
                        focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFAE]"

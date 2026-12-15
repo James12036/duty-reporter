@@ -242,10 +242,16 @@ export async function clearRoomsContent(roomIds: string[]): Promise<void> {
  * EOS + Others with the A-B names; D shows EOS + Others with the D names).
  * No template content is written.
  */
-export async function refreshRooms(roomIds: string[], names: string[], mode: RefreshMode): Promise<void> {
+export async function refreshRooms(
+  roomIds: string[],
+  names: string[],
+  mode: RefreshMode,
+  onProgress?: (cleared: number, total: number) => void
+): Promise<void> {
   const providers: WebsocketProvider[] = [];
 
-  for (const id of roomIds) {
+  for (let i = 0; i < roomIds.length; i++) {
+    const id = roomIds[i];
     const doc = new Y.Doc();
     const provider = new WebsocketProvider(getWsUrl(), id, doc, {
       connect: true,
@@ -259,6 +265,8 @@ export async function refreshRooms(roomIds: string[], names: string[], mode: Ref
       const ytext = doc.getText(field.id);
       ytext.delete(0, ytext.length);
     }
+
+    onProgress?.(i + 1, roomIds.length);
   }
 
   // Allow changes to propagate to all peers before disconnecting

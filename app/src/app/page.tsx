@@ -22,6 +22,8 @@ import RoomNameBar from "@/components/RoomNameBar";
 import AdminView from "@/components/AdminView";
 import PinGate from "@/components/PinGate";
 import DuckLogo from "@/components/DuckLogo";
+import RefreshOverlay from "@/components/RefreshOverlay";
+import { installTapRipple } from "@/lib/tap-ripple";
 import {
   ROOMS,
   ROOM_IDS,
@@ -61,6 +63,15 @@ function DutyApp() {
   const [busyRefresh, setBusyRefresh] = useState(false);
   const [lastRefreshAt, setLastRefreshAt] = useState<number | null>(null);
   const [showAdmin, setShowAdmin] = useState(false);
+  /** Full-screen Refresh animation: cleared count / total / done. */
+  const [refreshAnim, setRefreshAnim] = useState<{ cleared: number; total: number; done: boolean } | null>(null);
+  /** Direction of the room-switch slide ("right" | "left" | ""). */
+  const [slideDir, setSlideDir] = useState<"" | "left" | "right">("");
+
+  // ── Tap ripple on every button (pointerdown, delegated) ───────
+  useEffect(() => {
+    return installTapRipple();
+  }, []);
 
   // ── Hydration guard (Next.js SSR) ────────────────────────────
   useEffect(() => {
@@ -137,20 +148,32 @@ function DutyApp() {
     [activeRoom]
   );
 
-  // ── Refresh family: confirm → clear + rename + set mode ───────
+  // ── Refresh family: confirm → animated clear + rename + set mode ─
   const runRefresh = useCallback(async (names: string[], mode: RefreshMode, message: string) => {
     if (typeof window === "undefined") return;
     if (!window.confirm(message)) return;
     setBusyRefresh(true);
+    const startedAt = Date.now();
+    setRefreshAnim({ cleared: 0, total: ROOM_IDS.length, done: false });
     try {
-      await refreshRooms(ROOM_IDS, [...names], mode);
+      await refreshRooms(ROOM_IDS, [...names], mode, (cleared, total) => {
+        setRefreshAnim({ cleared, total, done: false });
+      });
       setRoomNames([...names]);
       setRefreshMode(mode);
       const ts = Date.now();
       setLastRefreshAt(ts);
       writeRefreshTimestamp(String(ts)).catch(() => {});
+      // Keep the overlay on screen for at least a beat so the animation reads.
+      const minMs = 1150;
+      const elapsed = Date.now() - startedAt;
+      if (elapsed < minMs) await new Promise((r) => setTimeout(r, minMs - elapsed));
+      // Show the success state briefly, then fade the overlay out.
+      setRefreshAnim({ cleared: ROOM_IDS.length, total: ROOM_IDS.length, done: true });
+      await new Promise((r) => setTimeout(r, 950));
     } finally {
       setBusyRefresh(false);
+      setRefreshAnim(null);
     }
   }, []);
 
@@ -191,6 +214,18 @@ function DutyApp() {
   const activeName = roomNames[activeIndex] || ROOMS[activeIndex].defaultName;
   const activeSession = session && session.roomId === activeRoom ? session : null;
 
+  // Room tab tap — pick the slide direction (left/right) for the card animation
+  const handleSelectRoom = useCallback(
+    (id: string) => {
+      if (id === activeRoom) return;
+      const next = ROOMS.findIndex((r) => r.id === id);
+      const cur = ROOMS.findIndex((r) => r.id === activeRoom);
+      setSlideDir(next > cur ? "right" : "left");
+      setActiveRoom(id);
+    },
+    [activeRoom]
+  );
+
   // Which boxes to show this shift (2.1.4: C and D modes hide Overlapping)
   const visibleFields = ROOM_FIELDS.filter((f) => MODE_FIELD_IDS[refreshMode].includes(f.id));
 
@@ -208,7 +243,7 @@ function DutyApp() {
       <div className="h-[3px] bg-gradient-to-r from-brand-800 via-brand-600 to-[#C7A254]" />
 
       {/* Header */}
-      <header className="px-4 pt-4 pb-3">
+      <header className="px-4 pt-4 pb-3 rise-in">
         <div className="flex items-center gap-3">
           <div className="shrink-0 w-[54px] h-[54px] rounded-2xl bg-[#FFFDF8] border border-[#EFE5D0] shadow-[0_6px_14px_-8px_rgba(120,95,50,0.45)] flex items-center justify-center">
             <DuckLogo size={44} />
@@ -245,7 +280,7 @@ function DutyApp() {
           <button
             onClick={handleRefreshAB}
             disabled={busyRefresh}
-            className="flex items-center justify-center py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap shadow-[0_1px_0_rgba(90,70,40,0.10)]
+            className="flex items-center justify-center py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap shadow-[0_1px_0_rgba(90,70,40,0.10)] relative overflow-hidden
                        bg-[#E3EBCB] text-[#4A5D28] border border-[#C4D3A0]
                        hover:bg-[#D8E2BB] active:scale-[0.97] transition-all
                        disabled:opacity-50 disabled:active:scale-100
@@ -256,7 +291,7 @@ function DutyApp() {
           <button
             onClick={handleRefreshC}
             disabled={busyRefresh}
-            className="flex items-center justify-center py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap shadow-[0_1px_0_rgba(90,70,40,0.10)]
+            className="flex items-center justify-center py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap shadow-[0_1px_0_rgba(90,70,40,0.10)] relative overflow-hidden
                        bg-[#E9E0EF] text-[#5B4370] border border-[#D1C1DC]
                        hover:bg-[#DFD3E8] active:scale-[0.97] transition-all
                        disabled:opacity-50 disabled:active:scale-100
@@ -267,7 +302,7 @@ function DutyApp() {
           <button
             onClick={handleRefreshD}
             disabled={busyRefresh}
-            className="flex items-center justify-center py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap shadow-[0_1px_0_rgba(90,70,40,0.10)]
+            className="flex items-center justify-center py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap shadow-[0_1px_0_rgba(90,70,40,0.10)] relative overflow-hidden
                        bg-[#FFE2C7] text-[#A8430F] border border-[#F2AE7C]
                        hover:bg-[#FFD6B0] active:scale-[0.97] transition-all
                        disabled:opacity-50 disabled:active:scale-100
@@ -277,7 +312,7 @@ function DutyApp() {
           </button>
           <button
             onClick={() => setShowAdmin(true)}
-            className="flex items-center justify-center py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap shadow-[0_1px_0_rgba(90,70,40,0.10)]
+            className="flex items-center justify-center py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap shadow-[0_1px_0_rgba(90,70,40,0.10)] relative overflow-hidden
                        bg-[#EAE3D6] text-[#574B3C] border border-[#CDBFA9]
                        hover:bg-[#DFD6C4] active:scale-[0.97] transition-all
                        focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFAE]"
@@ -288,14 +323,26 @@ function DutyApp() {
       </header>
 
       {/* Room Tabs */}
-      <RoomTabs activeId={activeRoom} names={roomNames} onSelect={setActiveRoom} />
+      <RoomTabs activeId={activeRoom} names={roomNames} onSelect={handleSelectRoom} />
 
-      {/* Editor — card on warm ivory canvas, fade-in on tab switch */}
-      <main className="flex-1 px-3 py-3">
+      {/* Editor — card on warm ivory canvas; 3D swing in the direction of travel */}
+      <main className="flex-1 px-3 py-3 rise-in" style={{ animationDelay: "90ms", perspective: "1200px" }}>
         <div
           key={activeRoom}
-          className="h-full bg-[#FFFDF8] rounded-[24px] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_14px_34px_-22px_rgba(90,70,40,0.45),0_2px_6px_-2px_rgba(90,70,40,0.08)] border border-[#EAE1D1] animate-fade-slide overflow-hidden"
+          style={{
+            transformOrigin:
+              slideDir === "right" ? "left center" : slideDir === "left" ? "right center" : undefined,
+          }}
+          className={`relative h-full bg-[#FFFDF8] rounded-[24px] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_14px_34px_-22px_rgba(90,70,40,0.45),0_2px_6px_-2px_rgba(90,70,40,0.08)] border border-[#EAE1D1] overflow-hidden ${
+            slideDir === "right"
+              ? "animate-room-right"
+              : slideDir === "left"
+              ? "animate-room-left"
+              : "animate-fade-slide"
+          }`}
         >
+          {/* Golden glint sweep on every switch */}
+          <span className="card-sheen" aria-hidden="true" />
           <RoomNameBar name={activeName} onRename={handleRename} dot={ROOMS[activeIndex].dot} />
           <EditorField
             roomName={activeName}
@@ -318,6 +365,11 @@ function DutyApp() {
           roomNames={roomNames}
           onClose={() => setShowAdmin(false)}
         />
+      )}
+
+      {/* Refresh animation (spinning sweep + progress + check) */}
+      {refreshAnim && (
+        <RefreshOverlay cleared={refreshAnim.cleared} total={refreshAnim.total} done={refreshAnim.done} />
       )}
     </div>
   );
